@@ -1,18 +1,23 @@
+
+const menuList = document.getElementById("menuList");
+
+let storedItem = JSON.parse(localStorage.getItem("foodItem")) || [];
+
 function addItem() {
   const nameInput = document.getElementById("name").value;
   const priceInput = document.getElementById("price").value;
-  const menuList = document.getElementById("menuList");
-  const storedItem = JSON.parse(localStorage.getItem("foodItem")) || [];
+  const id = Date.now().toString();
 
   if (nameInput && priceInput) {
     storedItem.push({
+      id: id,
       name: nameInput,
       price: parseFloat(priceInput).toFixed(2),
     });
+
     localStorage.setItem("foodItem", JSON.stringify(storedItem));
-    const listItem = document.createElement("li");
-    listItem.textContent = `${nameInput}: $${parseFloat(priceInput).toFixed(2)}`;
-    menuList.appendChild(listItem);
+
+    createMenuItem(id, nameInput, priceInput);
 
     document.getElementById("name").value = "";
     document.getElementById("price").value = "";
@@ -20,21 +25,35 @@ function addItem() {
 }
 
 function loadMenu() {
-  console.log("Loading menu from localStorage...");
-  const storedItem = JSON.parse(localStorage.getItem("foodItem")) || [];
-  console.log("Retrieved items from localStorage:", storedItem);
-  if (storedItem.length === 0) {
-    console.log("No items found in localStorage.");
-  } else {
-    console.log("Items found in localStorage:", storedItem);
-    const menuList = document.querySelector("#menuList");
-    console.log("Menu list element:", menuList);
-    storedItem.forEach((item) => {
-      const listItem = document.createElement("li");
-      listItem.textContent = `${item.name}: $${item.price}`;
-      menuList.appendChild(listItem);
-    });
-  }
+  menuList.innerHTML = "";
+
+  storedItem.forEach((item) => {
+    createMenuItem(item.id, item.name, item.price);
+  });
 }
 
+function createMenuItem(id, name, price) {
+  const listItem = document.createElement("li");
+  listItem.setAttribute("data-id", id);
+
+  const deleteButton = document.createElement("button");
+
+  deleteButton.onclick = () => RemoveItem(id);
+  deleteButton.textContent = "Delete";
+
+  listItem.textContent = `${name}: $${parseFloat(price).toFixed(2)} `;
+  listItem.appendChild(deleteButton);
+
+  menuList.appendChild(listItem);
+}
+
+function RemoveItem(id) {
+  storedItem = storedItem.filter((item) => item.id !== id);
+
+  localStorage.setItem("foodItem", JSON.stringify(storedItem));
+
+  loadMenu();
+}
+
+// Load saved items when the page opens
 loadMenu();
