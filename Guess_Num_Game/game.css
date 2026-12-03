@@ -1,0 +1,119 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #14142b, #30205c, #111827);
+    color: white;
+    padding: 20px;
+}
+
+/* Game Card */
+body>h1,
+body>p,
+body>h3,
+body>input,
+body>button {
+    width: 100%;
+    max-width: 420px;
+}
+
+body>h1 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #c4b5fd;
+}
+
+body>p {
+    text-align: center;
+    color: #cbd5e1;
+    margin-bottom: 25px;
+}
+
+/* Result and Attempts */
+h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+    color: #e2e8f0;
+}
+
+#result {
+    color: #a78bfa;
+    font-size: 14px;
+}
+
+/* Input */
+input {
+    padding: 15px;
+    border: 2px solid #6d5bd0;
+    border-radius: 12px;
+    background: #ffffff12;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #a1a1aa;
+}
+
+input:focus {
+    border-color: #c4b5fd;
+    box-shadow: 0 0 15px #8b5cf680;
+}
+
+/* Guess Button */
+button {
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 25px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #8b5cf680;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    background: #64748b;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#attempts {
+    color: #c4b5fd;
+    font-weight: 700;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    body>h1 {
+        font-size: 26px;
+    }
+}

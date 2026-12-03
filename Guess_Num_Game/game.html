@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number Game</title>
+    <script src="./game.js" type="text/javascript" defer></script>
+    <link rel="stylesheet" href="./game.css">
+</head>
+
+<body>
+<h1>Guess the Number Game</h1>
+    <p>Guess a number between 1 and 100:</p>
+    <h3>Result :- <span id="result"></span></h3>
+    <input type="number" id="guessInput" placeholder="Enter your guess">
+    <button id="guessButton" onclick="checkGuess()">Guess</button>
+    <h3>Attempts: <span id="attempts">0</span></h3>
+</body>
+
+</html>
