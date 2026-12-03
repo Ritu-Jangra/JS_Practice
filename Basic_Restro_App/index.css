@@ -1,0 +1,114 @@
+
+/* General styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #FFF7ED;
+    color: #292524;
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+/* Main heading */
+h1 {
+    text-align: center;
+    color: #9A3412;
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+/* Input fields */
+input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #FED7AA;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    background: #FFFFFF;
+}
+
+input:focus {
+    border-color: #F97316;
+    box-shadow: 0 0 5px #FDBA74;
+}
+
+/* Add button */
+#addItem {
+    width: 100%;
+    padding: 14px;
+    background: #F97316;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#addItem:hover {
+    background: #EA580C;
+}
+
+/* Menu list */
+#menuList {
+    list-style: none;
+    margin-top: 25px;
+}
+
+#menuList li {
+    background: #FFFFFF;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    font-size: 16px;
+}
+
+/* Delete button */
+#menuList li button {
+    background: #FEE2E2;
+    color: #DC2626;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+#menuList li button:hover {
+    background: #DC2626;
+    color: white;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    body {
+        padding: 30px 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+.container {
+    max-width: 550px;
+    margin: 0 auto;
+    background: #FFEDD5;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(154, 52, 18, 0.08);
+}

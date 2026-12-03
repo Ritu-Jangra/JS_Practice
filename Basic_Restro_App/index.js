@@ -1,4 +1,3 @@
-
 const menuList = document.getElementById("menuList");
 
 let storedItem = JSON.parse(localStorage.getItem("foodItem")) || [];
@@ -16,9 +15,8 @@ function addItem() {
     });
 
     localStorage.setItem("foodItem", JSON.stringify(storedItem));
-
-    createMenuItem(id, nameInput, priceInput);
-
+    loadMenu();
+    
     document.getElementById("name").value = "";
     document.getElementById("price").value = "";
   }
