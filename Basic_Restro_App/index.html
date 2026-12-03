@@ -5,12 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Food Menue</title>
     <script src="./index.js" type="text/javascript" defer></script>
+    <link rel="stylesheet" href="./index.css">
 </head>
+
 <body>
-    <h1>Food Menue</h1>
-    <input type="text" id="name" placeholder="Name your food item...">
-    <input type="number" id="price" placeholder="Price..." step="0.01">
-    <button id="addItem" onclick="addItem()">Add Item</button>
-    <ul id="menuList"></ul>
+    <div class="container">
+        <h1>🍽️ Food Menu</h1>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter food name..."
+        >
+
+        <input
+            type="number"
+            id="price"
+            placeholder="Enter price..."
+            step="0.01"
+        >
+
+        <button id="addItem" onclick="addItem()">
+            + Add Food Item
+        </button>
+
+        <ul id="menuList"></ul>
+    </div>
 </body>
 </html>
